@@ -85,7 +85,7 @@ def client() -> OpenAI:
     if _client is None:
         key = os.environ.get(KEY_VAR)
         if not key:
-            raise SystemExit(f"{KEY_VAR} is not set in this shell.")
+            raise RuntimeError(f"{KEY_VAR} is not set.")  # the app turns this into a polite 503
         # Tests can wait out a busy server; a live visitor should not wait 48 s.
         _client = OpenAI(api_key=key, base_url=BASE_URL,
                          max_retries=int(os.environ.get("AI_RETRIES", "6")),
