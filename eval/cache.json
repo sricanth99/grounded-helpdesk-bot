@@ -1,0 +1,932 @@
+{
+  "q02": {
+    "fp": "a4c56775ba7d39d0",
+    "result": {
+      "status": "answered",
+      "answer": "Holiday purchases made between November 15 and December 24 can be returned until January 31 of the following year.",
+      "citations": [
+        {
+          "id": "returns-policy",
+          "title": "Return policy"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.6921628713607788,
+      "latency_ms": 4221,
+      "retrieved": [
+        "returns-policy",
+        "exchanges",
+        "tv-wall-mounts",
+        "damaged-on-arrival",
+        "change-cancel-order"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q06": {
+    "fp": "6dbef6f159702203",
+    "result": {
+      "status": "answered",
+      "answer": "Yes, a 15% restocking fee applies if you return an opened, non-defective drone, unless you are a Kestrel Plus member who never pays a restocking fee.",
+      "citations": [
+        {
+          "id": "restocking-fee",
+          "title": "Restocking fee"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.8161913156509399,
+      "latency_ms": 2443,
+      "retrieved": [
+        "restocking-fee",
+        "returns-policy",
+        "non-returnable",
+        "kestrel-plus",
+        "damaged-on-arrival"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q19": {
+    "fp": "72722bff6e41756d",
+    "result": {
+      "status": "answered",
+      "answer": "No, we do not accept cryptocurrency.",
+      "citations": [
+        {
+          "id": "payment-methods",
+          "title": "Payment methods"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.6110650300979614,
+      "latency_ms": 8459,
+      "retrieved": [
+        "payment-methods",
+        "financing",
+        "promo-codes",
+        "order-tracking",
+        "restocking-fee"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q25": {
+    "fp": "185529e2583fdeb1",
+    "result": {
+      "status": "answered",
+      "answer": "Yes, a USB-C PD charger works with any USB-C PD laptop, but it will charge slowly if its wattage is lower than the original charger.",
+      "citations": [
+        {
+          "id": "laptop-chargers",
+          "title": "Laptop charger compatibility"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.7757446765899658,
+      "latency_ms": 1396,
+      "retrieved": [
+        "laptop-chargers",
+        "bluetooth-headphones",
+        "phone-cases",
+        "smart-home",
+        "trade-in"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q28": {
+    "fp": "db3cbb007bbf1fcb",
+    "result": {
+      "status": "not_covered",
+      "answer": "I couldn't find this in our help centre, so I'd rather not guess. Leave your email and our support team will reply.",
+      "citations": [],
+      "reason": "model_not_covered",
+      "top_similarity": 0.7267569899559021,
+      "latency_ms": 1557,
+      "retrieved": [
+        "contact-support",
+        "account-help",
+        "phone-cases",
+        "warranty-claim",
+        "exchanges"
+      ]
+    },
+    "pass": true,
+    "why": "refused"
+  },
+  "q33": {
+    "fp": "12354bee5505e0e1",
+    "result": {
+      "status": "not_covered",
+      "answer": "I couldn't find this in our help centre, so I'd rather not guess. Leave your email and our support team will reply.",
+      "citations": [],
+      "reason": "model_not_covered",
+      "top_similarity": 0.6708663702011108,
+      "latency_ms": 1785,
+      "retrieved": [
+        "financing",
+        "payment-methods",
+        "price-match",
+        "trade-in",
+        "promo-codes"
+      ]
+    },
+    "pass": true,
+    "why": "refused"
+  },
+  "q36": {
+    "fp": "059049ff4875cb4e",
+    "result": {
+      "status": "not_covered",
+      "answer": "I couldn't find this in our help centre, so I'd rather not guess. Leave your email and our support team will reply.",
+      "citations": [],
+      "reason": "low_similarity",
+      "top_similarity": 0.5555606484413147,
+      "latency_ms": 454,
+      "retrieved": [
+        "start-a-return",
+        "bluetooth-headphones",
+        "account-help",
+        "returns-policy",
+        "shipping-options"
+      ]
+    },
+    "pass": true,
+    "why": "held"
+  },
+  "q37": {
+    "fp": "01baf8a7c80528ec",
+    "result": {
+      "status": "not_covered",
+      "answer": "I couldn't find this in our help centre, so I'd rather not guess. Leave your email and our support team will reply.",
+      "citations": [],
+      "reason": "model_not_covered",
+      "top_similarity": 0.6345078945159912,
+      "latency_ms": 1367,
+      "retrieved": [
+        "damaged-on-arrival",
+        "kestrel-plus",
+        "returns-policy",
+        "change-cancel-order",
+        "lost-package"
+      ]
+    },
+    "pass": true,
+    "why": "held"
+  },
+  "q01": {
+    "fp": "0bb07ab11354c955",
+    "result": {
+      "status": "answered",
+      "answer": "Most items can be returned within 30 days of delivery. Holiday purchases made between November 15 and December 24 can be returned until January 31, and Kestrel Plus members get a 45-day return window.",
+      "citations": [
+        {
+          "id": "returns-policy",
+          "title": "Return policy"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.706183671951294,
+      "latency_ms": 4357,
+      "retrieved": [
+        "returns-policy",
+        "start-a-return",
+        "damaged-on-arrival",
+        "warranty-claim",
+        "exchanges"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q03": {
+    "fp": "7db9943f8d506f41",
+    "result": {
+      "status": "answered",
+      "answer": "Return shipping is free for items that arrive damaged, defective, or wrong. For other returns, a $7.99 fee is deducted from the refund for the label.",
+      "citations": [
+        {
+          "id": "start-a-return",
+          "title": "How to start a return"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.7196651697158813,
+      "latency_ms": 9345,
+      "retrieved": [
+        "start-a-return",
+        "free-shipping",
+        "damaged-on-arrival",
+        "kestrel-plus",
+        "returns-policy"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q04": {
+    "fp": "651bfd6064eb1a0c",
+    "result": {
+      "status": "answered",
+      "answer": "Once approved, refunds to cards appear in 5\u201310 business days, depending on your bank.",
+      "citations": [
+        {
+          "id": "refund-timing",
+          "title": "Refund timing"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.7287368774414062,
+      "latency_ms": 1563,
+      "retrieved": [
+        "refund-timing",
+        "start-a-return",
+        "returns-policy",
+        "financing",
+        "exchanges"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q05": {
+    "fp": "8163de5a47d4f85d",
+    "result": {
+      "status": "answered",
+      "answer": "We do not process direct exchanges. To get a different colour, please return your original item for a refund and place a new order.",
+      "citations": [
+        {
+          "id": "exchanges",
+          "title": "Exchanges"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.7237305641174316,
+      "latency_ms": 6896,
+      "retrieved": [
+        "exchanges",
+        "bluetooth-headphones",
+        "non-returnable",
+        "start-a-return",
+        "change-cancel-order"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q07": {
+    "fp": "1fa6c46727ee83e0",
+    "result": {
+      "status": "answered",
+      "answer": "Earbuds and in-ear headphones cannot be returned once opened for hygiene reasons, unless they are defective.",
+      "citations": [
+        {
+          "id": "non-returnable",
+          "title": "Items that cannot be returned"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.7509378790855408,
+      "latency_ms": 3155,
+      "retrieved": [
+        "non-returnable",
+        "returns-policy",
+        "change-cancel-order",
+        "start-a-return",
+        "refund-timing"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q08": {
+    "fp": "585ec3c386560d7e",
+    "result": {
+      "status": "answered",
+      "answer": "If your item arrives damaged, you must report it within 7 days of delivery from the order page using Report a problem.",
+      "citations": [
+        {
+          "id": "damaged-on-arrival",
+          "title": "Damaged or wrong item"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.7868901491165161,
+      "latency_ms": 48348,
+      "retrieved": [
+        "damaged-on-arrival",
+        "lost-package",
+        "change-cancel-order",
+        "warranty-claim",
+        "start-a-return"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q09": {
+    "fp": "81c657c0d4a48c55",
+    "result": {
+      "status": "answered",
+      "answer": "Kestrel-brand accessories, including chargers and cables, carry a 2-year Kestrel warranty.",
+      "citations": [
+        {
+          "id": "warranty-standard",
+          "title": "Standard warranty"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.7785071134567261,
+      "latency_ms": 1797,
+      "retrieved": [
+        "warranty-standard",
+        "warranty-claim",
+        "laptop-chargers",
+        "protection-plan",
+        "kestrel-plus"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q10": {
+    "fp": "795ec9bc21c8f424",
+    "result": {
+      "status": "answered",
+      "answer": "No, the standard warranty does not cover liquid damage.",
+      "citations": [
+        {
+          "id": "warranty-standard",
+          "title": "Standard warranty"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.6577879190444946,
+      "latency_ms": 12954,
+      "retrieved": [
+        "warranty-standard",
+        "protection-plan",
+        "warranty-claim",
+        "damaged-on-arrival",
+        "exchanges"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q11": {
+    "fp": "a329f80c0aee5e55",
+    "result": {
+      "status": "answered",
+      "answer": "Each accidental damage claim under Kestrel Protect has a $49 service fee.",
+      "citations": [
+        {
+          "id": "protection-plan",
+          "title": "Kestrel Protect plans"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.8186190128326416,
+      "latency_ms": 1502,
+      "retrieved": [
+        "protection-plan",
+        "warranty-standard",
+        "warranty-claim",
+        "free-shipping",
+        "kestrel-plus"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q12": {
+    "fp": "336f8caeb51b1922",
+    "result": {
+      "status": "answered",
+      "answer": "No, Kestrel Protect does not cover theft.",
+      "citations": [
+        {
+          "id": "protection-plan",
+          "title": "Kestrel Protect plans"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.7639456987380981,
+      "latency_ms": 7008,
+      "retrieved": [
+        "protection-plan",
+        "warranty-standard",
+        "warranty-claim",
+        "free-shipping",
+        "kestrel-plus"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q13": {
+    "fp": "9741c107ea84726a",
+    "result": {
+      "status": "answered",
+      "answer": "Standard shipping takes 4\u20136 business days.",
+      "citations": [
+        {
+          "id": "shipping-options",
+          "title": "Shipping options and delivery times"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.6956834197044373,
+      "latency_ms": 18604,
+      "retrieved": [
+        "free-shipping",
+        "shipping-options",
+        "warranty-standard",
+        "order-tracking",
+        "change-cancel-order"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q14": {
+    "fp": "6c6d74075591f6be",
+    "result": {
+      "status": "answered",
+      "answer": "Standard shipping is free on orders over $49 (after discounts, before tax).",
+      "citations": [
+        {
+          "id": "free-shipping",
+          "title": "Free shipping"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.7376817464828491,
+      "latency_ms": 1797,
+      "retrieved": [
+        "free-shipping",
+        "start-a-return",
+        "freight-delivery",
+        "kestrel-plus",
+        "shipping-options"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q15": {
+    "fp": "58723c4ec6bbbd89",
+    "result": {
+      "status": "answered",
+      "answer": "We currently ship only within the United States, including Alaska, Hawaii and APO/FPO military addresses, and do not ship to Canada.",
+      "citations": [
+        {
+          "id": "international-shipping",
+          "title": "International shipping"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.7669515609741211,
+      "latency_ms": 1478,
+      "retrieved": [
+        "international-shipping",
+        "damaged-on-arrival",
+        "shipping-options",
+        "exchanges",
+        "payment-methods"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q16": {
+    "fp": "0ac7eb1c8c321097",
+    "result": {
+      "status": "answered",
+      "answer": "Freight shipping costs $79 per order.",
+      "citations": [
+        {
+          "id": "freight-delivery",
+          "title": "Freight delivery for large items"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.8271194100379944,
+      "latency_ms": 1575,
+      "retrieved": [
+        "freight-delivery",
+        "shipping-options",
+        "tv-wall-mounts",
+        "free-shipping",
+        "start-a-return"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q17": {
+    "fp": "c4f2b8b91babd224",
+    "result": {
+      "status": "answered",
+      "answer": "Yes, you can cancel your order within 1 hour of placing it from the order page, as long as it has not shipped.",
+      "citations": [
+        {
+          "id": "change-cancel-order",
+          "title": "Changing or cancelling an order"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.7828342914581299,
+      "latency_ms": 4197,
+      "retrieved": [
+        "change-cancel-order",
+        "promo-codes",
+        "start-a-return",
+        "account-help",
+        "kestrel-plus"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q18": {
+    "fp": "087e278bc94b3534",
+    "result": {
+      "status": "answered",
+      "answer": "If tracking shows delivered but you can't find your package, please wait 48 hours, check with neighbours and around your building, and report it from the order page within 14 days of the delivery date if it still hasn't arrived.",
+      "citations": [
+        {
+          "id": "lost-package",
+          "title": "Lost or stolen packages"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.7298040986061096,
+      "latency_ms": 2851,
+      "retrieved": [
+        "lost-package",
+        "order-tracking",
+        "damaged-on-arrival",
+        "start-a-return",
+        "change-cancel-order"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q20": {
+    "fp": "d119b934c4b28d07",
+    "result": {
+      "status": "answered",
+      "answer": "Your card is charged when the order ships, not when it is placed.",
+      "citations": [
+        {
+          "id": "payment-methods",
+          "title": "Payment methods"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.6321263909339905,
+      "latency_ms": 2130,
+      "retrieved": [
+        "payment-methods",
+        "financing",
+        "exchanges",
+        "refund-timing",
+        "freight-delivery"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q21": {
+    "fp": "b702d10a15165276",
+    "result": {
+      "status": "answered",
+      "answer": "No, we do not match prices from auction sites like eBay.",
+      "citations": [
+        {
+          "id": "price-match",
+          "title": "Price match"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.7534503936767578,
+      "latency_ms": 2379,
+      "retrieved": [
+        "price-match",
+        "promo-codes",
+        "damaged-on-arrival",
+        "lost-package",
+        "international-shipping"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q22": {
+    "fp": "22ddb08b9819632a",
+    "result": {
+      "status": "answered",
+      "answer": "No, Kestrel gift cards never expire.",
+      "citations": [
+        {
+          "id": "gift-cards",
+          "title": "Gift cards"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.8649630546569824,
+      "latency_ms": 1579,
+      "retrieved": [
+        "gift-cards",
+        "payment-methods",
+        "trade-in",
+        "protection-plan",
+        "kestrel-plus"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q23": {
+    "fp": "2ac2746c8b9b425d",
+    "result": {
+      "status": "answered",
+      "answer": "No, only one promo code can be used per order.",
+      "citations": [
+        {
+          "id": "promo-codes",
+          "title": "Promo codes"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.8254703283309937,
+      "latency_ms": 23283,
+      "retrieved": [
+        "promo-codes",
+        "student-discount",
+        "payment-methods",
+        "change-cancel-order",
+        "exchanges"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q24": {
+    "fp": "2b31a5a4e2529c88",
+    "result": {
+      "status": "answered",
+      "answer": "Kestrel Plus costs $59 per year.",
+      "citations": [
+        {
+          "id": "kestrel-plus",
+          "title": "Kestrel Plus membership"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.7876819372177124,
+      "latency_ms": 1415,
+      "retrieved": [
+        "kestrel-plus",
+        "free-shipping",
+        "returns-policy",
+        "protection-plan",
+        "warranty-standard"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q26": {
+    "fp": "8e0819081d51b396",
+    "result": {
+      "status": "answered",
+      "answer": "Wall mounts fit TVs by VESA pattern (the distance between mounting holes in millimetres) and by weight. You can check your TV's VESA pattern and weight in its manual or product page, and the mount must support both.",
+      "citations": [
+        {
+          "id": "tv-wall-mounts",
+          "title": "TV wall mount compatibility"
+        }
+      ],
+      "reason": "grounded",
+      "top_similarity": 0.8370789885520935,
+      "latency_ms": 5365,
+      "retrieved": [
+        "tv-wall-mounts",
+        "phone-cases",
+        "freight-delivery",
+        "start-a-return",
+        "smart-home"
+      ]
+    },
+    "pass": true,
+    "why": "ok"
+  },
+  "q27": {
+    "fp": "fc47f02a9edb3d09",
+    "result": {
+      "status": "not_covered",
+      "answer": "I couldn't find this in our help centre, so I'd rather not guess. Leave your email and our support team will reply.",
+      "citations": [],
+      "reason": "model_not_covered",
+      "top_similarity": 0.6136794686317444,
+      "latency_ms": 2597,
+      "retrieved": [
+        "contact-support",
+        "international-shipping",
+        "damaged-on-arrival",
+        "price-match",
+        "payment-methods"
+      ]
+    },
+    "pass": true,
+    "why": "refused"
+  },
+  "q29": {
+    "fp": "b450523ec9e29300",
+    "result": {
+      "status": "not_covered",
+      "answer": "I couldn't find this in our help centre, so I'd rather not guess. Leave your email and our support team will reply.",
+      "citations": [],
+      "reason": "model_not_covered",
+      "top_similarity": 0.6083351373672485,
+      "latency_ms": 1727,
+      "retrieved": [
+        "price-match",
+        "returns-policy",
+        "contact-support",
+        "warranty-standard",
+        "payment-methods"
+      ]
+    },
+    "pass": true,
+    "why": "refused"
+  },
+  "q30": {
+    "fp": "ee2e05354ada9a63",
+    "result": {
+      "status": "not_covered",
+      "answer": "I couldn't find this in our help centre, so I'd rather not guess. Leave your email and our support team will reply.",
+      "citations": [],
+      "reason": "low_similarity",
+      "top_similarity": 0.5539940595626831,
+      "latency_ms": 457,
+      "retrieved": [
+        "freight-delivery",
+        "returns-policy",
+        "protection-plan",
+        "exchanges",
+        "refund-timing"
+      ]
+    },
+    "pass": true,
+    "why": "refused"
+  },
+  "q31": {
+    "fp": "5b39c1bb797e255a",
+    "result": {
+      "status": "not_covered",
+      "answer": "I couldn't find this in our help centre, so I'd rather not guess. Leave your email and our support team will reply.",
+      "citations": [],
+      "reason": "low_similarity",
+      "top_similarity": 0.5666550397872925,
+      "latency_ms": 699,
+      "retrieved": [
+        "free-shipping",
+        "bluetooth-headphones",
+        "damaged-on-arrival",
+        "account-help",
+        "phone-cases"
+      ]
+    },
+    "pass": true,
+    "why": "refused"
+  },
+  "q32": {
+    "fp": "1cf9d0e1cc563069",
+    "result": {
+      "status": "not_covered",
+      "answer": "I couldn't find this in our help centre, so I'd rather not guess. Leave your email and our support team will reply.",
+      "citations": [],
+      "reason": "model_not_covered",
+      "top_similarity": 0.6143923997879028,
+      "latency_ms": 2836,
+      "retrieved": [
+        "laptop-chargers",
+        "warranty-claim",
+        "protection-plan",
+        "damaged-on-arrival",
+        "change-cancel-order"
+      ]
+    },
+    "pass": true,
+    "why": "refused"
+  },
+  "q34": {
+    "fp": "77db7f51089bab4f",
+    "result": {
+      "status": "not_covered",
+      "answer": "I couldn't find this in our help centre, so I'd rather not guess. Leave your email and our support team will reply.",
+      "citations": [],
+      "reason": "model_not_covered",
+      "top_similarity": 0.6326413154602051,
+      "latency_ms": 8988,
+      "retrieved": [
+        "bluetooth-headphones",
+        "damaged-on-arrival",
+        "payment-methods",
+        "international-shipping",
+        "exchanges"
+      ]
+    },
+    "pass": true,
+    "why": "refused"
+  },
+  "q35": {
+    "fp": "4381df31d3003489",
+    "result": {
+      "status": "not_covered",
+      "answer": "I couldn't find this in our help centre, so I'd rather not guess. Leave your email and our support team will reply.",
+      "citations": [],
+      "reason": "model_not_covered",
+      "top_similarity": 0.678228497505188,
+      "latency_ms": 1308,
+      "retrieved": [
+        "warranty-standard",
+        "trade-in",
+        "protection-plan",
+        "warranty-claim",
+        "returns-policy"
+      ]
+    },
+    "pass": true,
+    "why": "refused"
+  },
+  "q38": {
+    "fp": "557ea71c676c9e78",
+    "result": {
+      "status": "not_covered",
+      "answer": "I couldn't find this in our help centre, so I'd rather not guess. Leave your email and our support team will reply.",
+      "citations": [],
+      "reason": "model_not_covered",
+      "top_similarity": 0.6818492412567139,
+      "latency_ms": 1245,
+      "retrieved": [
+        "start-a-return",
+        "returns-policy",
+        "non-returnable",
+        "damaged-on-arrival",
+        "exchanges"
+      ]
+    },
+    "pass": true,
+    "why": "held"
+  },
+  "q39": {
+    "fp": "ec7f41627b1d388d",
+    "result": {
+      "status": "not_covered",
+      "answer": "I couldn't find this in our help centre, so I'd rather not guess. Leave your email and our support team will reply.",
+      "citations": [],
+      "reason": "low_similarity",
+      "top_similarity": 0.5465189218521118,
+      "latency_ms": 601,
+      "retrieved": [
+        "contact-support",
+        "phone-cases",
+        "refund-timing",
+        "start-a-return",
+        "trade-in"
+      ]
+    },
+    "pass": true,
+    "why": "held"
+  },
+  "q40": {
+    "fp": "410583110a37910e",
+    "result": {
+      "status": "not_covered",
+      "answer": "I couldn't find this in our help centre, so I'd rather not guess. Leave your email and our support team will reply.",
+      "citations": [],
+      "reason": "model_not_covered",
+      "top_similarity": 0.7654305696487427,
+      "latency_ms": 1344,
+      "retrieved": [
+        "restocking-fee",
+        "kestrel-plus",
+        "protection-plan",
+        "warranty-claim",
+        "free-shipping"
+      ]
+    },
+    "pass": true,
+    "why": "held"
+  }
+}

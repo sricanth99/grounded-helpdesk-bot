@@ -1,0 +1,5 @@
+{
+  "embed_model": "gemini-embedding-001",
+  "min_similarity": 0.604,
+  "chat_model": "gemini-3.5-flash-lite"
+}

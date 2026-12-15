@@ -1,0 +1,6 @@
+[project]
+name = "grounded-helpdesk-bot"
+version = "0.1.0"
+description = "A help-centre chatbot that answers only from its documents, cites them, and says when it doesn't know."
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.110", "uvicorn>=0.29", "openai>=1.40", "numpy>=1.26"]
