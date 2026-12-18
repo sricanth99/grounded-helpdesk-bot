@@ -14,7 +14,9 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from rag.core import MAX_QUESTION_CHARS, Retriever, answer_question
+from rag.core import DOCS_DIR, MAX_QUESTION_CHARS, MIN_SIMILARITY, Retriever, answer_question
+
+ARTICLES = len(list(DOCS_DIR.glob("*.md")))
 
 DAILY_LIMIT = int(os.environ.get("DAILY_LIMIT", "200"))     # all visitors together
 PER_VISITOR_LIMIT = int(os.environ.get("PER_VISITOR_LIMIT", "20"))
@@ -63,7 +65,8 @@ def ask(body: Ask, request: Request):
     ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "?").split(",")[0]
     _count(ip)
     try:
-        return answer_question(q, retriever).to_dict()
+        # gate + article count let the page show the real checks behind each answer
+        return {**answer_question(q, retriever).to_dict(), "gate": MIN_SIMILARITY, "articles": ARTICLES}
     except Exception:  # AI provider busy or down: say so plainly instead of a stack trace
         raise HTTPException(503, "The AI service is busy right now. Please try again in a minute.")
 
