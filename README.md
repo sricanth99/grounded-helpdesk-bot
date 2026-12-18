@@ -7,6 +7,8 @@ centre doesn't cover the question, instead of making something up.
 It runs on the help centre of **Kestrel Electronics, a fictional store** (32 short articles on
 returns, warranty, shipping, payments and products).
 
+**Try it live: [grounded-helpdesk-bot.onrender.com](https://grounded-helpdesk-bot.onrender.com)**
+
 **Tested on 40 questions: 40/40 passed.** See the [full test report](eval/report.md).
 
 ## The problem it solves
