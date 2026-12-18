@@ -163,7 +163,10 @@ a{color:inherit}
 @keyframes sparkle{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}30%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(90deg)}}
 
 /* proof block under an answer */
-.proof{width:100%;margin-top:8px;background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:12px 14px;animation:drop .5s .2s var(--spring) both}
+.proof{width:100%;margin-top:8px;background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:12px 14px;animation:drop .4s var(--spring) both}
+.proof .qlabel+.checks,.proof .quote+.qlabel{margin-top:12px}
+.proof .checks{margin-top:0}
+.quote{white-space:pre-line}
 .qlabel{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
 .quote{position:relative;padding:2px 0 2px 12px;font-size:13.5px;line-height:1.5;color:var(--ink);cursor:pointer}
 .quote::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:3px;background:var(--grad)}
@@ -411,13 +414,18 @@ function botMsg(a){
   const bub=el('div','bbub'+(ok?'':' no'));reveal(bub,a.answer);c.appendChild(bub);
   const time=el('span','t',(a.latency_ms/1000).toFixed(1)+'s');
   if(ok){
-    const pf=el('div','proof');const cite=a.citations[0]||{};
-    const lab=el('div','qlabel','From the help centre');const q1=el('div','quote');q1.textContent='Finding the supporting line…';
-    const erow=el('div','erow');
-    a.citations.forEach(x=>{const s=el('button','pchip');s.type='button';s.innerHTML=DOC;s.appendChild(document.createTextNode(x.title));s.onclick=()=>openDoc(x.id,q1.dataset.q);erow.appendChild(s)});
-    erow.appendChild(checksToggle(a,()=>pf,CK+'All checks passed','okc'));erow.appendChild(time);
-    pf.append(lab,q1,erow);c.appendChild(pf);
-    getDoc(cite.id).then(m=>{const qs=bestQuote(m,a.answer);if(qs){const qt=qs[0];q1.textContent=qs.map(x=>'“'+x+'”').join('\n');q1.style.whiteSpace='pre-line';q1.dataset.q=qt;q1.title='Open the article at this line';q1.onclick=()=>openDoc(cite.id,qt)}else{lab.remove();q1.remove()}}).catch(()=>{lab.remove();q1.remove()});
+    const cite=a.citations[0]||{};const erow=el('div','nrow');
+    a.citations.forEach(x=>{const sc=el('button','pchip');sc.type='button';sc.innerHTML=DOC;sc.appendChild(document.createTextNode(x.title));sc.onclick=()=>openDoc(x.id,quote);erow.appendChild(sc)});
+    let quote=null;const tg=el('button','pchip okc');tg.type='button';tg.setAttribute('aria-expanded','false');
+    tg.innerHTML=CK+'Show proof <svg class="cv" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="m6 9 6 6 6-6"/></svg>';
+    erow.append(tg,time);c.appendChild(erow);
+    let pf=null;
+    tg.onclick=async()=>{const open=tg.getAttribute('aria-expanded')==='true';tg.setAttribute('aria-expanded',String(!open));
+      if(open){pf.remove();pf=null;return}
+      pf=el('div','proof');erow.after(pf);
+      try{const qs=bestQuote(await getDoc(cite.id),a.answer);
+        if(qs&&pf){quote=qs[0];pf.appendChild(el('div','qlabel','Exact line from “'+cite.title+'”'));const q1=el('div','quote');q1.textContent=qs.map(x=>'“'+x+'”').join('\n');q1.title='Open the article at this line';q1.onclick=()=>openDoc(cite.id,quote);pf.appendChild(q1)}}catch(e){}
+      if(pf){pf.appendChild(el('div','qlabel','Checks'));pf.appendChild(checks(a));setTimeout(()=>pf&&pf.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'}),60)}};
   }else{
     const nrow=el('div','nrow');const ask=el('button','gbtn','Ask a person');ask.type='button';
     nrow.append(ask,checksToggle(a,()=>nrow,'Why it refused','nc'),time);c.appendChild(nrow);
