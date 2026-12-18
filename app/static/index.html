@@ -136,12 +136,16 @@ a{color:inherit}
 .msg{display:flex;gap:10px;margin:16px 0;animation:rise .45s var(--spring) both}
 @keyframes rise{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
 .msg.me{justify-content:flex-end}
-.me .bub{background:var(--card);box-shadow:var(--shadow);border-radius:20px 20px 6px 20px;padding:11px 15px;max-width:82%;white-space:pre-wrap;word-wrap:break-word}
+.me .bub{background:rgba(106,43,255,.09);color:var(--ink);border-radius:18px 18px 6px 18px;padding:9px 14px;max-width:82%;font-size:14px;white-space:pre-wrap;word-wrap:break-word}
+@media (prefers-color-scheme:dark){.me .bub{background:rgba(123,155,255,.14)}}
+.msg.me{margin-top:26px}
 .you{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#ff8a65,#ff5e7e);align-self:flex-end}
 .bot{position:relative;min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start}
 .msg .orb{align-self:flex-start;margin-top:2px}
 .bbub{position:relative;background:var(--grad);color:#fff;border-radius:20px 20px 20px 6px;padding:12px 16px 18px;max-width:100%;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 14px 28px -14px rgba(74,60,255,.8)}
-.bbub.no{background:var(--card);color:var(--ink);box-shadow:var(--shadow);border:1px solid var(--line)}
+.bbub.no{background:var(--warn-soft);color:var(--ink);box-shadow:none;border:1px solid rgba(166,93,0,.22)}
+.bbub{font-size:15px}
+.who{font-size:11.5px;font-weight:600;color:var(--mute);margin:0 0 5px 2px;letter-spacing:.01em}
 .w{display:inline;opacity:0;filter:blur(4px);animation:word .45s ease forwards}
 @keyframes word{to{opacity:1;filter:none}}
 .hang{margin:-12px 0 0 14px;position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--card);box-shadow:var(--shadow);animation:drop .5s .25s var(--spring) both}
@@ -158,8 +162,23 @@ a{color:inherit}
 .spark{position:absolute;pointer-events:none;color:var(--blue);animation:sparkle 1.1s ease-out forwards}
 @keyframes sparkle{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}30%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(90deg)}}
 
+/* proof block under an answer */
+.proof{width:100%;margin-top:8px;background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:12px 14px;animation:drop .5s .2s var(--spring) both}
+.qlabel{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.quote{position:relative;padding:2px 0 2px 12px;font-size:13.5px;line-height:1.5;color:var(--ink);cursor:pointer}
+.quote::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:3px;background:var(--grad)}
+.quote:hover{color:var(--violet)}
+.erow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+.erow .t,.nrow .t{margin-left:auto;font-size:11.5px;color:var(--mute)}
+.pchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--chat);border-radius:10px;padding:5px 10px;font-size:12.5px;cursor:pointer;transition:transform .25s var(--spring),color .2s}
+.pchip:hover{transform:translateY(-1px);color:var(--violet)}
+.pchip.okc{color:var(--ok);font-weight:600}.pchip.nc{color:var(--warn);font-weight:600}
+.pchip svg.cv{transition:transform .3s var(--spring)}.pchip[aria-expanded="true"] svg.cv{transform:rotate(180deg)}
+.nrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+mark.hl{background:linear-gradient(transparent 55%,rgba(106,43,255,.25) 55%);color:inherit;padding:0 1px}
+.db .hlb{background:rgba(106,43,255,.08);border-radius:8px;outline:1px solid rgba(106,43,255,.25);outline-offset:4px}
 /* check trace */
-.checks{margin-top:8px;width:100%;background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:4px 14px}
+.checks{margin-top:8px;width:100%;background:var(--chat);border-radius:12px;padding:2px 12px}
 .ck{display:flex;gap:10px;padding:10px 0;font-size:13px;opacity:0;animation:rise .4s var(--spring) forwards}
 .ck+.ck{border-top:1px solid var(--line)}
 .ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
@@ -338,7 +357,21 @@ const ICON={pass:'<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentCo
 const fmt=n=>Number(n).toFixed(2);
 function botRow(){const r=el('div','msg');const o=el('span','orb');o.innerHTML=MARK;r.appendChild(o);const c=el('div','bot');r.appendChild(c);return [r,c]}
 
-async function openDoc(id){const r=await fetch('/api/doc/'+encodeURIComponent(id));const j=await r.json();$('dt').innerHTML=md(j.markdown||'Not found');d.showModal()}
+const docCache={};
+async function getDoc(id){if(!docCache[id]){const r=await fetch('/api/doc/'+encodeURIComponent(id));docCache[id]=(await r.json()).markdown||''}return docCache[id]}
+async function openDoc(id,quote){const m=await getDoc(id);$('dt').innerHTML=md(m||'Not found');d.showModal();
+  if(quote){const key=quote.slice(0,40);for(const n of $('dt').querySelectorAll('p,li,tr')){if(n.textContent.replace(/\s+/g,' ').includes(key)){n.classList.add('hlb');n.scrollIntoView({block:'center'});break}}}}
+/* The sentence in the cited article that best supports the answer: an exact quote, picked by word overlap (no AI). */
+const STOP=new Set('the a an and or of to in on for is are be it its this that with as at by from your you our we can will not no do does if within than any all have has was were their they them but so into after before about more most other only per one'.split(' '));
+const toks=t=>(t.toLowerCase().match(/[a-z0-9$%]+(?:[.,][0-9]+)?/g)||[]).filter(w=>w.length>1&&!STOP.has(w));
+function sentences(m){const out=[];m.split('\n').forEach(line=>{line=line.trim();if(!line||line.startsWith('#')||/^\|[-| ]+\|$/.test(line))return;
+  if(line.startsWith('|')){out.push(line.slice(1,-1).split('|').map(c=>c.trim()).join(' · '));return}
+  line=line.replace(/^(- |\d+\. )/,'').replace(/\*\*|\*/g,'');line.split(/(?<=[.!?])\s+(?=[A-Z])/).forEach(x=>x.trim()&&out.push(x.trim()))});return out}
+function bestQuote(m,answer){const A=new Set(toks(answer));
+  const scored=sentences(m).map((s,i)=>{const T=toks(s);let hit=0;new Set(T).forEach(w=>{if(A.has(w))hit+=/\d/.test(w)?2:1});return {s,i,sc:T.length?hit/Math.sqrt(T.length):0}}).sort((x,y)=>y.sc-x.sc);
+  if(!scored.length||scored[0].sc<0.6)return null;
+  const pick=[scored[0]];if(scored[1]&&scored[1].sc>=0.7*scored[0].sc)pick.push(scored[1]);
+  return pick.sort((x,y)=>x.i-y.i).map(x=>x.s)}
 
 /* The real checks behind one answer, from what the server returned. */
 function checks(a){
@@ -368,18 +401,30 @@ function sparkle(row){
   [[-14,-22,10],[-30,-6,14],[-8,16,8],[-26,22,11]].forEach(([dx,dy,sz],k)=>{const s=el('span','spark');s.innerHTML='<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>';
     s.style.left='14px';s.style.top='14px';s.style.setProperty('--dx',dx+'px');s.style.setProperty('--dy',dy+'px');s.style.animationDelay=(k*70)+'ms';if(k%2)s.style.color='var(--violet)';row.appendChild(s);setTimeout(()=>s.remove(),1500)})}
 
+const CK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function checksToggle(a,after,label,cls){const t=el('button','pchip '+cls);t.type='button';t.setAttribute('aria-expanded','false');t.innerHTML=label+' <svg class="cv" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="m6 9 6 6 6-6"/></svg>';
+  let ck=null;t.onclick=()=>{const open=t.getAttribute('aria-expanded')==='true';if(open){ck.remove();ck=null}else{ck=checks(a);after().after(ck);setTimeout(()=>ck&&ck.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'}),60)}t.setAttribute('aria-expanded',String(!open))};return t}
+
 function botMsg(a){
   const ok=a.status==='answered';const [row,c]=botRow();row.style.position='relative';
+  c.appendChild(el('div','who',ok?'Answer':'No answer in the help centre'));
   const bub=el('div','bbub'+(ok?'':' no'));reveal(bub,a.answer);c.appendChild(bub);
-  const hang=el('span','hang '+(ok?'ok':'no'));hang.innerHTML=ok?STAR+'Answered from the help centre':'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 6v8M12 18h.01"/></svg>Not in the help centre';c.appendChild(hang);
-  if(ok&&a.citations.length){const s=el('div','srcs');a.citations.forEach(x=>{const btn=el('button','src');btn.type='button';btn.innerHTML=DOC;btn.appendChild(document.createTextNode(x.title));btn.onclick=()=>openDoc(x.id);s.appendChild(btn)});c.appendChild(s)}
-  if(!ok){const h=el('div','hand');const lab=el('label',null,'Want a person to answer? Leave your email.');const fm=el('form');const i=el('input');i.type='email';i.required=true;i.placeholder='you@example.com';i.setAttribute('aria-label','Your email');
-    const bt=el('button','gbtn','Ask a person');bt.type='submit';
-    fm.onsubmit=async e=>{e.preventDefault();await fetch('/api/handoff',{method:'POST'});h.replaceWith(el('div','foot','Thanks. In a real setup the support team would reply by email. (Demo: nothing is stored.)'))};
-    fm.append(i,bt);h.append(lab,fm);c.appendChild(h)}
-  const foot=el('div','foot');const tg=el('button','lb');tg.type='button';tg.setAttribute('aria-expanded','false');tg.innerHTML='How this was checked '+CHEV;
-  let ck=null;tg.onclick=()=>{const open=tg.getAttribute('aria-expanded')==='true';if(open){ck.remove();ck=null}else{ck=checks(a);foot.after(ck);setTimeout(()=>ck&&ck.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'}),60)}tg.setAttribute('aria-expanded',String(!open))};
-  foot.append(tg,el('span',null,(a.latency_ms/1000).toFixed(1)+'s'));c.append(foot);
+  const time=el('span','t',(a.latency_ms/1000).toFixed(1)+'s');
+  if(ok){
+    const pf=el('div','proof');const cite=a.citations[0]||{};
+    const lab=el('div','qlabel','From the help centre');const q1=el('div','quote');q1.textContent='Finding the supporting line…';
+    const erow=el('div','erow');
+    a.citations.forEach(x=>{const s=el('button','pchip');s.type='button';s.innerHTML=DOC;s.appendChild(document.createTextNode(x.title));s.onclick=()=>openDoc(x.id,q1.dataset.q);erow.appendChild(s)});
+    erow.appendChild(checksToggle(a,()=>pf,CK+'All checks passed','okc'));erow.appendChild(time);
+    pf.append(lab,q1,erow);c.appendChild(pf);
+    getDoc(cite.id).then(m=>{const qs=bestQuote(m,a.answer);if(qs){const qt=qs[0];q1.textContent=qs.map(x=>'“'+x+'”').join('\n');q1.style.whiteSpace='pre-line';q1.dataset.q=qt;q1.title='Open the article at this line';q1.onclick=()=>openDoc(cite.id,qt)}else{lab.remove();q1.remove()}}).catch(()=>{lab.remove();q1.remove()});
+  }else{
+    const nrow=el('div','nrow');const ask=el('button','gbtn','Ask a person');ask.type='button';
+    nrow.append(ask,checksToggle(a,()=>nrow,'Why it refused','nc'),time);c.appendChild(nrow);
+    ask.onclick=()=>{const h=el('div','hand');const fm=el('form');const i=el('input');i.type='email';i.required=true;i.placeholder='you@example.com';i.setAttribute('aria-label','Your email');
+      const bt=el('button','gbtn','Send');bt.type='submit';fm.onsubmit=async e=>{e.preventDefault();await fetch('/api/handoff',{method:'POST'});h.replaceWith(el('div','foot','Thanks. In a real setup the support team would reply by email. (Demo: nothing is stored.)'))};
+      fm.append(i,bt);h.append(fm);ask.remove();nrow.after(h);i.focus()};
+  }
   add(row);if(ok)sparkle(row)}
 
 /* Thinking: the same steps the server runs, in order. */
@@ -397,7 +442,7 @@ function startChat(){if(!empty.hidden){empty.hidden=true;chips.hidden=false;$('n
 let busy=false;
 async function ask(text){
   if(busy)return;busy=true;startChat();
-  const me=el('div','msg me');me.appendChild(el('div','bub',text));me.appendChild(el('span','you','You'));add(me);
+  const me=el('div','msg me');me.appendChild(el('div','bub',text));add(me);
   q.value='';grow();b.disabled=true;const stop=loader();
   try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text})});
     const j=await r.json();stop();
